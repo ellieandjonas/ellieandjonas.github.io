@@ -1,0 +1,28 @@
+<script setup>
+import SiteHeader from './components/SiteHeader.vue'
+import WelcomePage from './pages/WelcomePage.vue'
+import InfoPage from './pages/InfoPage.vue'
+import LocationPage from './pages/LocationPage.vue'
+import ItineraryPage from './pages/ItineraryPage.vue'
+import AreaGuidePage from './pages/AreaGuidePage.vue'
+import { useNavigation } from './composables/useNavigation'
+
+const { currentPage } = useNavigation()
+</script>
+
+<template>
+  <SiteHeader />
+  <main>
+    <WelcomePage v-if="currentPage === 'welcome'" />
+    <InfoPage v-else-if="currentPage === 'info'" />
+    <LocationPage v-else-if="currentPage === 'location'" />
+    <ItineraryPage v-else-if="currentPage === 'itinerary'" />
+    <AreaGuidePage v-else-if="currentPage === 'things'" />
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>Jonas &amp; Ellie · 21–25 June 2027</div>
+      <div>Château de Veullerot · France</div>
+    </div>
+  </footer>
+</template>
