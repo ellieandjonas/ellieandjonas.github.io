@@ -117,9 +117,11 @@ function slidesPerView () {
   transition: opacity 0.3s ease, visibility 0.3s ease !important;
 }
 
-.swiper:hover :deep(.swiper-button-prev), .swiper:hover :deep(.swiper-button-next) {
-  opacity: 1 !important;
-  visibility: visible !important;
+@media (min-width: 781px) {
+  .swiper:hover :deep(.swiper-button-prev), .swiper:hover :deep(.swiper-button-next) {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
 }
 
 .swiper :deep(.swiper-pagination-bullets) {

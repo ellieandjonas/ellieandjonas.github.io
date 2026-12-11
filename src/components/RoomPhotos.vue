@@ -1,8 +1,11 @@
 <script setup>
-import {
-    computed,
-    ref
-} from 'vue'
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import { Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
+const modules = [Navigation, Pagination];
 
 const props = defineProps({
   room: {
@@ -11,56 +14,67 @@ const props = defineProps({
   },
 })
 
-const index = ref(0);
-
-function previous() {
-    index.value = index.value == 0 ? props.room.images.length : index.value - 1;
-}
-
-function next() {
-    index.value = (index.value + 1) % props.room.images.length;
-}
-
-const image = computed(() => {
-    return props.room.images[index.value];
-})
-
-const showPrev = computed(() => {
-    return props.room.images.length > 1 && index.value != 0;
-})
-
-const showNext = computed(() => {
-    return props.room.images.length > 1 && index.value != props.room.images.length - 1;
-})
 </script>
 
 <template>
-    <div class="room-image-container">
-        <div class="room-image">
+    <Swiper
+    :modules="modules"
+    :slides-per-view="1"
+    :initial-slide="0"
+    navigation
+    :pagination="{ clickable: true }">
+    <SwiperSlide 
+      v-for="image in props.room.images">
+      <div class="room-image">
             <img :alt="`${room.id} — ${room.name}`" :src="image" />
         </div>
-        <div class="arrow-buttons">
-            <button 
-                class="arrow prev-arrow"
-                type="button"
-                @click="previous">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m15 18-6-6 6-6" />
-                </svg>
-            </button>
-            <button 
-                class="arrow next-arrow"
-                type="button"
-                @click="next">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m9 18 6-6-6-6" />
-                </svg>
-            </button>
-        </div>
-    </div>
+    </SwiperSlide>
+
+  </Swiper>
 </template>
 
 <style scoped>
+
+.swiper {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.swiper :deep(.swiper-button-prev), :deep(.swiper-button-next) {
+  width: 28px !important;
+  height: 28px !important;
+  color: white !important;
+  background: rgba(0,0,0,.4) !important;
+  border-radius: 50% !important;
+  padding: 10px !important;
+  margin: 0px 10px !important;
+  stroke-width: 1.5 !important;
+
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+@media (min-width: 781px) {
+    .swiper:hover :deep(.swiper-button-prev), .swiper:hover :deep(.swiper-button-next) {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+
+.swiper :deep(.swiper-pagination-bullets) {
+  bottom: -25px !important;
+}
+
+.swiper :deep(.swiper-pagination-bullet) {
+    height: 6px;
+    width: 6px;
+}
+
+.swiper :deep(.swiper-pagination-bullet-active) {
+  background: #9a7b45 !important;
+}
+
 .room-image-container{
     position:relative;
 }
@@ -68,87 +82,5 @@ const showNext = computed(() => {
 .room-image{background:#eee7dc}
 .room-image img{display:block;width:100%;height:200px;object-fit:cover;filter:saturate(.86)}
 
-.arrow-buttons{
-    position:absolute;
-    inset:0;
-    z-index:2;
-    pointer-events:none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center
-}
 
-.arrow {
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: 0px 10px;
-
-  border: none;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-
-  pointer-events: auto;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background-color: rgb(0 0 0 / 40%);
-  color: #ffffff;
-
-  opacity: 1;
-  visibility: visible;
-}
-
-.arrow.prev-arrow {
-    opacity: v-bind('showPrev ? 1 : 0');
-    visibility: v-bind('showPrev ? "visible" : "hidden"');
-}
-
-.arrow.next-arrow {
-    opacity: v-bind('showNext ? 1 : 0');
-    visibility: v-bind('showNext ? "visible" : "hidden"');
-}
-
-@media (hover: hover) {
-  .arrow {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-
-  .room-image:hover + .arrow-buttons .prev-arrow, .arrow-buttons:hover .prev-arrow {
-        opacity: v-bind('showPrev ? 1 : 0');
-        visibility: v-bind('showPrev ? "visible" : "hidden"');
-    }
-
-    .room-image:hover + .arrow-buttons .next-arrow, .arrow-buttons:hover .next-arrow {
-        opacity: v-bind('showNext ? 1 : 0');
-        visibility: v-bind('showNext ? "visible" : "hidden"');
-    }
-}
-
-.arrow svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 </style>
-
-<!-- const swiper = new Swiper('.swiper', {
-  spaceBetween: 16,
-  navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev"
-  },
-  pagination: {
-    el: ".swiper-pagination",
-    dynamicBullets: true
-  }
-}); -->
