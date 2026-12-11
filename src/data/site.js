@@ -17,6 +17,15 @@ export const GALLERY_IMAGES = [
     src: 'https://media.vrbo.com/lodging/103000000/102070000/102069600/102069537/04ba1948.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575',
     alt: 'Château grounds',
   },
+  { src: CHATEAU_IMAGE, alt: 'Château exterior' },
+  {
+    src: 'https://cdn0.mariages.net/vendor/8141/3_2/960/jpg/zsqs-13-of-34_3_368141-173288909470894.jpeg',
+    alt: 'Pool and château',
+  },
+  {
+    src: 'https://media.vrbo.com/lodging/103000000/102070000/102069600/102069537/04ba1948.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575',
+    alt: 'Château grounds',
+  },
 ]
 
 export const PLACES = [

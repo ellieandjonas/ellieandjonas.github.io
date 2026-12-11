@@ -1,152 +1,295 @@
+
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from 'vue'
 
 const props = defineProps({
   images: {
     type: Array,
-    default: () => [],
+    required: true,
   },
   label: {
     type: String,
-    default: 'Photo gallery',
+    default: '',
   },
 })
 
-const viewport = ref(null)
 const index = ref(0)
-const count = computed(() => props.images.length)
+const viewport = ref(null)
+const track = ref(null)
 
-function slideElements() {
-  return viewport.value ? [...viewport.value.querySelectorAll('.slide')] : []
+const measuredStep = ref(0)
+const direction = ref(0)
+const activeSlot = ref(2)
+
+const isAnimating = ref(false)
+const resetting = ref(false)
+
+let transitionTimeout = null
+let resizeObserver = null
+
+const imageCount = computed(() => props.images.length)
+
+const windowImages = computed(() => {
+  if (!imageCount.value) return []
+
+  return [-2, -1, 0, 1, 2].map((offset, slot) => {
+    const imageIndex =
+      ((index.value + offset) % imageCount.value + imageCount.value) %
+      imageCount.value
+
+    return {
+      ...props.images[imageIndex],
+      imageIndex,
+      slot,
+    }
+  })
+})
+
+function measureStep() {
+  if (!track.value) return
+
+  const slides = track.value.querySelectorAll('.carousel-slide')
+
+  if (slides.length < 2) return
+
+  const first = slides[0].getBoundingClientRect()
+  const second = slides[1].getBoundingClientRect()
+
+  measuredStep.value =
+    second.left + second.width / 2 -
+    (first.left + first.width / 2)
 }
 
-function scrollToIndex(target, behavior = 'smooth') {
-  const el = viewport.value
-  const slide = slideElements()[target]
-  if (!el || !slide) return
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const left = slide.offsetLeft - (el.clientWidth - slide.clientWidth) / 2
-  el.scrollTo({ left, behavior: reduced ? 'auto' : behavior })
+function clearTransitionTimeout() {
+  if (transitionTimeout) {
+    clearTimeout(transitionTimeout)
+    transitionTimeout = null
+  }
 }
 
-function go(target) {
-  if (!count.value) return
-  index.value = (target + count.value) % count.value
-  scrollToIndex(index.value)
-}
+/**
+ * Resets the carousel without allowing the browser to animate
+ * the track back to its resting position.
+ *
+ * The image order and track position are updated together.
+ */
+async function applyInstantReset(newIndex) {
+  resetting.value = true
+  direction.value = 0
+  activeSlot.value = 2
+  index.value = newIndex
 
-function next() {
-  go(index.value + 1)
-}
+  await nextTick()
 
-function prev() {
-  go(index.value - 1)
-}
+  // Force the browser to calculate the new layout while
+  // transitions are still disabled.
+  if (track.value) {
+    track.value.getBoundingClientRect()
+  }
 
-let ticking = false
-
-function onScroll() {
-  if (ticking) return
-  ticking = true
+  // Re-enable transitions only after the reset position
+  // has been committed.
   requestAnimationFrame(() => {
-    ticking = false
-    const el = viewport.value
-    if (!el) return
-    const center = el.scrollLeft + el.clientWidth / 2
-    let nearest = index.value
-    let nearestDistance = Infinity
-    slideElements().forEach((slide, i) => {
-      const slideCenter = slide.offsetLeft + slide.clientWidth / 2
-      const distance = Math.abs(slideCenter - center)
-      if (distance < nearestDistance) {
-        nearestDistance = distance
-        nearest = i
-      }
-    })
-    if (nearest !== index.value) index.value = nearest
+    resetting.value = false
+    isAnimating.value = false
   })
 }
 
-function onResize() {
-  scrollToIndex(index.value, 'auto')
+function finishTransition() {
+  if (!isAnimating.value || resetting.value) return
+
+  clearTransitionTimeout()
+
+  const nextIndex =
+    ((index.value + direction.value) % imageCount.value +
+      imageCount.value) %
+    imageCount.value
+
+  applyInstantReset(nextIndex)
 }
 
+function onTransitionEnd(event) {
+  if (event.target !== track.value) return
+  if (event.propertyName !== 'transform') return
+
+  finishTransition()
+}
+
+function navigate(dir) {
+  if (isAnimating.value || imageCount.value <= 1) return
+
+  measureStep()
+
+  isAnimating.value = true
+  direction.value = dir
+  activeSlot.value = dir === 1 ? 3 : 1
+
+  // Fallback in case transitionend doesn't fire.
+  clearTransitionTimeout()
+
+  transitionTimeout = setTimeout(() => {
+    finishTransition()
+  }, 600)
+}
+
+function next() {
+  navigate(1)
+}
+
+function previous() {
+  navigate(-1)
+}
+
+async function go(target) {
+  if (isAnimating.value || target === index.value) return
+
+  clearTransitionTimeout()
+  isAnimating.value = true
+
+  await applyInstantReset(target)
+}
+
+function handleResize() {
+  measureStep()
+}
+
+watch(
+  () => props.images.length,
+  async () => {
+    clearTransitionTimeout()
+
+    index.value = 0
+    direction.value = 0
+    activeSlot.value = 2
+    isAnimating.value = false
+    resetting.value = true
+
+    await nextTick()
+
+    measureStep()
+
+    if (track.value) {
+      track.value.getBoundingClientRect()
+    }
+
+    requestAnimationFrame(() => {
+      resetting.value = false
+    })
+  },
+)
+
 onMounted(() => {
-  window.addEventListener('resize', onResize)
-  nextTick(() => scrollToIndex(index.value, 'auto'))
+  measureStep()
+
+  if (typeof ResizeObserver !== 'undefined' && viewport.value) {
+    resizeObserver = new ResizeObserver(handleResize)
+    resizeObserver.observe(viewport.value)
+  } else {
+    window.addEventListener('resize', handleResize)
+  }
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', onResize)
+  clearTransitionTimeout()
+
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+  } else {
+    window.removeEventListener('resize', handleResize)
+  }
 })
 </script>
 
 <template>
   <div
-    v-if="images.length"
     class="carousel"
-    role="region"
-    :aria-label="label"
-    aria-roledescription="carousel"
-    tabindex="0"
-    @keydown.left.prevent="prev"
-    @keydown.right.prevent="next"
+    :class="{
+      'moving-next': direction === 1 && !resetting,
+      'moving-prev': direction === -1 && !resetting,
+      resetting,
+      single: imageCount <= 1,
+    }"
   >
-    <div ref="viewport" class="carousel-viewport" @scroll.passive="onScroll">
-      <div class="carousel-track">
+    <div
+      ref="viewport"
+      class="carousel-viewport"
+    >
+      <div
+        ref="track"
+        class="carousel-track"
+        :style="{
+          '--measured-step': `${measuredStep}px`,
+        }"
+        @transitionend="onTransitionEnd"
+      >
         <figure
-          v-for="(image, i) in images"
-          :key="image.src"
-          class="slide"
-          :class="{ active: i === index }"
-          :aria-hidden="i !== index"
+          v-for="image in windowImages"
+          :key="image.slot"
+          class="carousel-slide"
+          :class="{
+            active: image.slot === activeSlot,
+          }"
+          :aria-hidden="image.slot !== 2"
         >
           <img
-            :alt="image.alt"
             :src="image.src"
-            :loading="i === 0 ? 'eager' : 'lazy'"
+            :alt="image.alt || ''"
             draggable="false"
           />
-          <figcaption class="carousel-caption">{{ image.alt }}</figcaption>
+
+          <figcaption v-if="image.caption">
+            {{ image.caption }}
+          </figcaption>
         </figure>
       </div>
     </div>
 
-    <button
-      v-if="images.length > 1"
-      class="carousel-arrow prev"
-      type="button"
-      aria-label="Previous photo"
-      @click="prev"
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M15 18l-6-6 6-6" />
-      </svg>
-    </button>
-    <button
-      v-if="images.length > 1"
-      class="carousel-arrow next"
-      type="button"
-      aria-label="Next photo"
-      @click="next"
-    >
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18l6-6-6-6" />
-      </svg>
-    </button>
-
-    <div v-if="images.length > 1" class="carousel-dots">
+    <div class="carousel-controls" v-if="imageCount > 1">
       <button
-        v-for="(image, i) in images"
-        :key="image.src"
+        class="carousel-arrow"
         type="button"
-        class="carousel-dot"
-        :class="{ active: i === index }"
-        :aria-label="`Go to photo ${i + 1} of ${images.length}`"
-        :aria-current="i === index ? 'true' : undefined"
-        @click="go(i)"
-      />
+        aria-label="Previous image"
+        :disabled="isAnimating"
+        @click="previous"
+      >
+        &#8592;
+      </button>
+
+      <div class="carousel-dots">
+        <button
+          v-for="(_, i) in images"
+          :key="i"
+          type="button"
+          class="carousel-dot"
+          :class="{ active: i === index }"
+          :aria-label="`Go to image ${i + 1}`"
+          :aria-current="i === index ? 'true' : undefined"
+          :disabled="isAnimating"
+          @click="go(i)"
+        />
+      </div>
+
+      <button
+        class="carousel-arrow"
+        type="button"
+        aria-label="Next image"
+        :disabled="isAnimating"
+        @click="next"
+      >
+        &#8594;
+      </button>
     </div>
+
+    <p v-if="label" class="carousel-label">
+      {{ label }}
+    </p>
   </div>
 </template>
 
@@ -155,146 +298,166 @@ onBeforeUnmount(() => {
   --slide-h: clamp(210px, 50vh, 400px);
   --slide-w: calc(var(--slide-h) * 1.45);
   --slide-gap: 18px;
-  position: relative;
-}
 
-.carousel:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+  position: relative;
+  width: 100%;
 }
 
 .carousel-viewport {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.carousel-viewport::-webkit-scrollbar {
-  display: none;
+  position: relative;
+  width: 100%;
+  height: var(--slide-h);
+  overflow: hidden;
 }
 
 .carousel-track {
+  position: absolute;
+  top: 0;
+  left: 50%;
+
   display: flex;
   gap: var(--slide-gap);
-  padding-inline: calc(50% - var(--slide-w) / 2);
+
+  width: max-content;
+  transform: translate3d(-50%, 0, 0);
+
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.slide {
-  position: relative;
+.moving-next .carousel-track {
+  transform: translate3d(
+    calc(-50% - var(--measured-step)),
+    0,
+    0
+  );
+}
+
+.moving-prev .carousel-track {
+  transform: translate3d(
+    calc(-50% + var(--measured-step)),
+    0,
+    0
+  );
+}
+
+/*
+ * Critical: while resetting, transitions are disabled.
+ * This prevents the track from animating back to center.
+ */
+.resetting .carousel-track {
+  transition: none !important;
+}
+
+.carousel-slide {
+  box-sizing: border-box;
   flex: 0 0 var(--slide-w);
+  width: var(--slide-w);
+  min-width: 0;
+  height: var(--slide-h);
+
   margin: 0;
-  scroll-snap-align: center;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #eee7dc;
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
+  border-radius: 10px;
+
+  /* opacity: 0.55;
+  transition: opacity 400ms ease; */
 }
 
-.slide.active {
+.carousel-slide.active {
   opacity: 1;
 }
 
-.slide img {
+.carousel-slide img {
   display: block;
   width: 100%;
-  height: var(--slide-h);
+  height: 100%;
   object-fit: cover;
-  filter: saturate(0.92);
   user-select: none;
 }
 
-.carousel-caption {
+.carousel-slide figcaption {
   position: absolute;
-  left: 0;
-  right: 0;
   bottom: 0;
-  padding: 42px 16px 12px;
-  color: #ffffff;
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
-  background: linear-gradient(transparent, rgba(24, 19, 14, 0.6));
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
 }
 
-.slide.active .carousel-caption {
-  opacity: 1;
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 16px;
 }
 
 .carousel-arrow {
-  position: absolute;
-  top: calc(var(--slide-h) / 2);
-  transform: translateY(-50%);
-  z-index: 2;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 999px;
-  background: rgba(32, 27, 22, 0.42);
-  color: #ffffff;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: background 0.2s ease;
+  font-size: 18px;
 }
 
-.carousel-arrow:hover {
-  background: rgba(32, 27, 22, 0.72);
-}
-
-.carousel-arrow.prev {
-  left: 8px;
-}
-
-.carousel-arrow.next {
-  right: 8px;
-}
-
-.carousel-arrow svg {
-  width: 18px;
-  height: 18px;
+.carousel-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .carousel-dots {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 16px;
 }
 
 .carousel-dot {
   width: 8px;
   height: 8px;
   padding: 0;
+
   border: 0;
-  border-radius: 999px;
-  background: var(--line);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
   cursor: pointer;
-  transition: width 0.2s ease, background 0.2s ease;
 }
 
 .carousel-dot.active {
-  width: 24px;
-  background: var(--gold);
+  opacity: 1;
+}
+
+.carousel-dot:disabled {
+  cursor: default;
+}
+
+.carousel-label {
+  margin-top: 12px;
+  text-align: center;
 }
 
 @media (max-width: 600px) {
   .carousel {
-    --slide-h: clamp(180px, 30vh, 260px);
-    --slide-w: calc(var(--slide-h) * 1.35);
+    --slide-h: clamp(180px, 42vh, 300px);
+    --slide-w: calc(var(--slide-h) * 1.2);
     --slide-gap: 12px;
   }
+}
 
-  .carousel-arrow {
-    width: 36px;
-    height: 36px;
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .carousel-slide {
+    transition-duration: 0.01ms;
   }
 }
 </style>
