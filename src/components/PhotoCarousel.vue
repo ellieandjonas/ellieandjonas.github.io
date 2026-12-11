@@ -252,45 +252,40 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="carousel-controls" v-if="imageCount > 1">
-      <button
-        class="carousel-arrow"
-        type="button"
-        aria-label="Previous image"
-        :disabled="isAnimating"
-        @click="previous"
-      >
-        &#8592;
-      </button>
+  <button
+    class="carousel-arrow"
+    type="button"
+    aria-label="Previous image"
+    :disabled="isAnimating"
+    @click="previous"
+  >
+    &#8592;
+  </button>
+</div>
 
-      <div class="carousel-dots">
-        <button
-          v-for="(_, i) in images"
-          :key="i"
-          type="button"
-          class="carousel-dot"
-          :class="{ active: i === index }"
-          :aria-label="`Go to image ${i + 1}`"
-          :aria-current="i === index ? 'true' : undefined"
-          :disabled="isAnimating"
-          @click="go(i)"
-        />
-      </div>
-
-      <button
-        class="carousel-arrow"
-        type="button"
-        aria-label="Next image"
-        :disabled="isAnimating"
-        @click="next"
-      >
-        &#8594;
-      </button>
-    </div>
-
-    <p v-if="label" class="carousel-label">
-      {{ label }}
-    </p>
+  <div class="carousel-dots">
+    <button
+      v-for="(_, i) in images"
+      :key="i"
+      type="button"
+      class="carousel-dot"
+      :class="{ active: i === index }"
+      :aria-label="`Go to image ${i + 1}`"
+      :aria-current="i === index ? 'true' : undefined"
+      @click="go(i)"
+    />
   </div>
+
+  <button
+    class="carousel-arrow"
+    type="button"
+    aria-label="Next image"
+    :disabled="isAnimating"
+    @click="next"
+  >
+    &#8594;
+  </button>
+</div>
 </template>
 
 <style scoped>
@@ -387,26 +382,39 @@ onBeforeUnmount(() => {
 }
 
 .carousel-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  margin-top: 16px;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
 
-  border: 1px solid currentColor;
+  border: 1px solid #222;
   border-radius: 50%;
-  background: transparent;
-  color: inherit;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
   cursor: pointer;
-  font-size: 18px;
+  font-size: 20px;
+
+  pointer-events: auto;
+}
+
+.carousel-arrow:first-child {
+  left: 0;
+}
+
+.carousel-arrow:last-child {
+  right: 0;
 }
 
 .carousel-arrow:disabled {
@@ -415,17 +423,22 @@ onBeforeUnmount(() => {
 }
 
 .carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  pointer-events: auto;
 }
 
 .carousel-dot {
   width: 8px;
   height: 8px;
   padding: 0;
-
   border: 0;
   border-radius: 50%;
   background: currentColor;
@@ -437,9 +450,9 @@ onBeforeUnmount(() => {
   opacity: 1;
 }
 
-.carousel-dot:disabled {
+/* .carousel-dot:disabled {
   cursor: default;
-}
+} */
 
 .carousel-label {
   margin-top: 12px;

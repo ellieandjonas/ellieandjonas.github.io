@@ -37,8 +37,8 @@ const { t } = useI18n()
       <div class="rule-title"><span>{{ t('galleryTitle') }}</span></div>
       <PhotoCarousel :images="GALLERY_IMAGES" :label="t('galleryTitle')" />
 
-      <div class="rule-title"><span>{{ t('roomsTitle') }}</span></div>
-      <p class="section-lead">{{ t('roomsText') }}</p>
+      <div class="rule-title" style='padding-top: 45px;'><span>{{ t('roomsTitle') }}</span></div>
+      <!-- <p class="section-lead">{{ t('roomsText') }}</p> -->
       <div class="room-grid">
         <RoomCard v-for="room in rooms" :key="room.id" :room="room" />
       </div>
