@@ -1,4 +1,6 @@
 <script setup>
+import RoomPhotos from './RoomPhotos.vue'
+
 defineProps({
   room: {
     type: Object,
@@ -10,7 +12,7 @@ defineProps({
 <template>
   <article class="room-card">
     <div class="room-image">
-      <img :alt="`${room.id} — ${room.name}`" :src="room.image" />
+      <room-photos :room=room />
     </div>
     <div class="room-meta">
       <h3>{{ room.name }}</h3>
