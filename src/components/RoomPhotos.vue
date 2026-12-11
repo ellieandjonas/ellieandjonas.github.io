@@ -140,3 +140,15 @@ const showNext = computed(() => {
   stroke-linejoin: round;
 }
 </style>
+
+<!-- const swiper = new Swiper('.swiper', {
+  spaceBetween: 16,
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev"
+  },
+  pagination: {
+    el: ".swiper-pagination",
+    dynamicBullets: true
+  }
+}); -->
