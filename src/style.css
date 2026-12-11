@@ -42,7 +42,7 @@ a {
 .section {
   max-width: var(--max);
   margin: auto;
-  padding: 56px 22px 76px;
+  padding: 50px 22px 76px;
 }
 
 .section-head {
@@ -53,7 +53,7 @@ a {
   font-family: var(--serif);
   font-weight: 400;
   line-height: 0.95;
-  font-size: clamp(2.7rem, 5vw, 4.6rem);
+  font-size: clamp(1.2rem, 5vw, 3.2rem);
   margin: 8px 0 10px;
 }
 
@@ -61,6 +61,14 @@ a {
   max-width: 770px;
   color: var(--muted);
   margin: 0;
+}
+
+.section-subhead {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 0.95;
+  font-size: clamp(1.2rem, 3vw, 3.2rem);
+  margin: 40px 0 10px;
 }
 
 .kicker {
@@ -165,6 +173,14 @@ a {
   font-size: 1.9rem;
   font-weight: 400;
   white-space: nowrap;
+}
+
+.divider {
+  content: '';
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+  margin-top: 60px;
 }
 
 @media (max-width: 950px) {

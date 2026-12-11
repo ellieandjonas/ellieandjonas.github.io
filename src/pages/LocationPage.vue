@@ -34,27 +34,32 @@ const { t } = useI18n()
         </div>
       </div>
 
-      <div class="rule-title"><span>{{ t('galleryTitle') }}</span></div>
+      <div class="divider"></div>
+      <h3 class="section-subhead">{{ t('galleryTitle') }}</h3>
+      <p class="section-lead">{{ t('groundsText') }}</p>
       <PhotoCarousel :images="GALLERY_IMAGES" :label="t('galleryTitle')" />
 
-      <div class="rule-title" style='padding-top: 45px;'><span>{{ t('roomsTitle') }}</span></div>
-      <!-- <p class="section-lead">{{ t('roomsText') }}</p> -->
+      <div class="divider" style='margin-top: 80px;'></div>
+      <h3 class="section-subhead">{{ t('roomsTitle') }}</h3>
+      <p class="section-lead">{{ t('roomsText') }}</p>
       <div class="room-grid">
         <RoomCard v-for="room in rooms" :key="room.id" :room="room" />
       </div>
 
-      <div class="rule-title"><span>{{ t('planTitle') }}</span></div>
+      <div class="divider"></div>
+      <h3 class="section-subhead">{{ t('planTitle') }}</h3>
+      <p class="section-lead">{{ t('planText') }}</p>
       <FloorPlanViewer />
     </div>
   </section>
 </template>
 
 <style scoped>
-.location-image{width:100%;display:block;max-height:540px;object-fit:cover;border:1px solid var(--line)}
+.location-image{width:100%;display:block;max-height:540px;object-fit:cover;border:1px solid var(--line);border-radius:10px;}
 .map-box{border:1px solid var(--line);border-radius:8px;background:#eee7dc;padding:32px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
 .map-box h3{font-family:var(--serif);font-weight:400;font-size:2.15rem;margin:0 0 7px}
 .address{color:var(--muted)}
-.section-lead{max-width:770px;color:var(--muted);margin:0 0 18px}
+.section-lead{max-width:1000px;color:var(--muted);margin:0 0 18px}
 .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 @media(max-width:950px){.room-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.room-grid{grid-template-columns:1fr}}
