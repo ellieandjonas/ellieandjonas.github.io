@@ -98,19 +98,36 @@ const showNext = computed(() => {
   background-color: rgb(0 0 0 / 40%);
   color: #ffffff;
 
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  opacity: 1;
+  visibility: visible;
 }
 
-.room-image:hover + .arrow-buttons .prev-arrow, .arrow-buttons:hover .prev-arrow {
+.arrow.prev-arrow {
     opacity: v-bind('showPrev ? 1 : 0');
     visibility: v-bind('showPrev ? "visible" : "hidden"');
 }
 
-.room-image:hover + .arrow-buttons .next-arrow, .arrow-buttons:hover .next-arrow {
+.arrow.next-arrow {
     opacity: v-bind('showNext ? 1 : 0');
     visibility: v-bind('showNext ? "visible" : "hidden"');
+}
+
+@media (hover: hover) {
+  .arrow {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .room-image:hover + .arrow-buttons .prev-arrow, .arrow-buttons:hover .prev-arrow {
+        opacity: v-bind('showPrev ? 1 : 0');
+        visibility: v-bind('showPrev ? "visible" : "hidden"');
+    }
+
+    .room-image:hover + .arrow-buttons .next-arrow, .arrow-buttons:hover .next-arrow {
+        opacity: v-bind('showNext ? 1 : 0');
+        visibility: v-bind('showNext ? "visible" : "hidden"');
+    }
 }
 
 .arrow svg {

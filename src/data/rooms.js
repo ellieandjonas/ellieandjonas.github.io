@@ -21,6 +21,7 @@ import room07_2 from '../assets/rooms/room-07-2.avif'
 import room08 from '../assets/rooms/room-08.jpg'
 import room08_2 from '../assets/rooms/room-08-2.avif'
 import room09 from '../assets/rooms/room-09.jpg'
+import room09_2 from '../assets/rooms/room-09-2.avif'
 import room10 from '../assets/rooms/room-10.jpg'
 import room11 from '../assets/rooms/room-11.jpg'
 import room12 from '../assets/rooms/room-12.jpg'
@@ -83,7 +84,7 @@ export const rooms = [
     id: "R9",
     name: "Luke, Francesca, & Cort",
     chambre: "Chambre Lilas",
-    images: [room09],
+    images: [room09, room09_2],
   },
   {
     id: "R10",
