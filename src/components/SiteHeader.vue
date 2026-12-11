@@ -81,9 +81,9 @@ nav::-webkit-scrollbar{display:none}
 nav button{border:0;background:transparent;color:var(--muted);padding:8px 11px;cursor:pointer;white-space:nowrap;font-size:.82rem;letter-spacing:.02em}
 nav button:hover,nav button.active{color:var(--ink);box-shadow:inset 0 -1px 0 var(--gold)}
 .nav-scroll-hint{display:none}
-.lang-switch{display:inline-flex;border:1px solid var(--line);padding:2px}
-.lang-switch button{border:0;background:transparent;padding:5px 9px;font-size:.69rem;letter-spacing:.09em;cursor:pointer}
-.lang-switch button.active{background:var(--gold);color:#2b2925}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px}
+.lang-switch button{border:0;background:transparent;border-radius:6px;padding:5px 9px;font-size:.69rem;letter-spacing:.09em;cursor:pointer}
+.lang-switch button.active{background:var(--gold);color:#ffffff}
 @media(max-width:950px){.nav-wrap{flex-wrap:wrap}.brand{margin-right:0}nav{order:3;width:100%;padding-right:42px}.nav-scroll-hint{display:block;position:absolute;right:14px;bottom:9px;background:linear-gradient(90deg,rgba(245,241,232,0),rgba(245,241,232,.98) 28%);padding:8px 0 8px 24px;color:var(--muted);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;pointer-events:none}}
 @media(max-width:600px){.nav-wrap{padding:11px 14px}}
 </style>

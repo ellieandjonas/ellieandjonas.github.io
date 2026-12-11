@@ -20,7 +20,7 @@ defineProps({
 </template>
 
 <style scoped>
-.room-card{border:1px solid var(--line);background:var(--paper2);overflow:hidden}
+.room-card{border:1px solid var(--line);border-radius:8px;background:var(--paper2);overflow:hidden}
 .room-image{background:#eee7dc}
 .room-image img{display:block;width:100%;height:150px;object-fit:cover;filter:saturate(.86)}
 .room-meta{padding:14px 15px 17px}

@@ -48,7 +48,7 @@ const { t } = useI18n()
 
 <style scoped>
 .place-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.place-card{border:1px solid var(--line);padding:18px;background:var(--paper2)}
+.place-card{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--paper2)}
 .place-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:400;margin:0 0 5px}
 .place-card p{color:var(--muted);font-size:.88rem;margin:0 0 10px}
 .place-card a{font-size:.78rem;text-decoration:none;border-bottom:1px solid var(--ink)}

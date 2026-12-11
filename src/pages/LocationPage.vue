@@ -70,7 +70,7 @@ const { t } = useI18n()
 
 <style scoped>
 .location-image{width:100%;display:block;max-height:540px;object-fit:cover;border:1px solid var(--line)}
-.map-box{border:1px solid var(--line);background:#eee7dc;padding:32px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.map-box{border:1px solid var(--line);border-radius:8px;background:#eee7dc;padding:32px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
 .map-box h3{font-family:var(--serif);font-weight:400;font-size:2.15rem;margin:0 0 7px}
 .address{color:var(--muted)}
 .photo-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}

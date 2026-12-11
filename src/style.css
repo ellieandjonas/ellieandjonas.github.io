@@ -42,7 +42,7 @@ a {
 .section {
   max-width: var(--max);
   margin: auto;
-  padding: 76px 22px;
+  padding: 56px 22px 76px;
 }
 
 .section-head {
@@ -67,7 +67,7 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.27em;
   font-size: 0.67rem;
-  color: #d7cec0;
+  color: var(--gold);
 }
 
 .grid-2 {
@@ -84,6 +84,7 @@ a {
 
 .card {
   border: 1px solid var(--line);
+  border-radius: 8px;
   padding: 24px;
   background: var(--paper2);
 }
@@ -131,7 +132,8 @@ a {
 .button {
   display: inline-block;
   text-decoration: none;
-  border: 1px solid var(--ink);
+  /* border: 1px solid var(--ink); */
+  border-radius: 999px;
   padding: 10px 17px;
   font-size: 0.8rem;
   letter-spacing: 0.03em;
@@ -140,7 +142,7 @@ a {
 
 .button.primary {
   background: var(--gold);
-  color: #2b2925;
+  color: #ffffff;
 }
 
 .rule-title {
@@ -174,7 +176,7 @@ a {
 
 @media (max-width: 600px) {
   .section {
-    padding: 55px 16px;
+    padding: 40px 16px 55px;
   }
 }
 
