@@ -253,15 +253,16 @@ onBeforeUnmount(() => {
 
     <div class="carousel-controls" v-if="imageCount > 1">
   <button
-    class="carousel-arrow"
+    class="carousel-arrow carousel-arrow-prev"
     type="button"
     aria-label="Previous image"
     :disabled="isAnimating"
     @click="previous"
   >
-    &#8592;
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m15 18-6-6 6-6" />
+    </svg>
   </button>
-</div>
 
   <div class="carousel-dots">
     <button
@@ -275,15 +276,18 @@ onBeforeUnmount(() => {
       @click="go(i)"
     />
   </div>
+</div>
 
   <button
-    class="carousel-arrow"
+    class="carousel-arrow carousel-arrow-next"
     type="button"
     aria-label="Next image"
     :disabled="isAnimating"
     @click="next"
   >
-    &#8594;
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m9 18 6-6-6-6" />
+    </svg>
   </button>
 </div>
 </template>
@@ -395,30 +399,38 @@ onBeforeUnmount(() => {
 
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
 
-  border: 1px solid #222;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  color: #222;
+  border: none;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
-  font-size: 20px;
 
   pointer-events: auto;
 }
 
-.carousel-arrow:first-child {
-  left: 0;
+.carousel-arrow svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.carousel-arrow:last-child {
-  right: 0;
+.carousel-arrow-prev {
+  left: -48px;
+}
+
+.carousel-arrow-next {
+  right: -48px;
 }
 
 .carousel-arrow:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: default;
 }
 

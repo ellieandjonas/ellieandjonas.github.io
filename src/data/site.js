@@ -1,3 +1,9 @@
+import grounds from '../assets/grounds/grounds.jpeg'
+import nightPath from '../assets/grounds/night path.avif'
+import playground from '../assets/grounds/playground.jpeg'
+import pool from '../assets/grounds/pool.avif'
+import venue from '../assets/grounds/venue.avif'
+
 export const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Ch%C3%A2teau%20de%20Veullerot%2C%2021430%20Liernais%2C%20France'
 
@@ -8,24 +14,22 @@ export const CHATEAU_IMAGE =
   'https://chateauxexperiences.com/wp-content/uploads/2024/01/zsqs-1-of-34-1024x572.jpg'
 
 export const GALLERY_IMAGES = [
-  { src: CHATEAU_IMAGE, alt: 'Château exterior' },
+  { src: grounds, 
+    alt: 'View from above' },
   {
-    src: 'https://cdn0.mariages.net/vendor/8141/3_2/960/jpg/zsqs-13-of-34_3_368141-173288909470894.jpeg',
-    alt: 'Pool and château',
+    src: nightPath,
+    alt: 'Path at night',
   },
   {
-    src: 'https://media.vrbo.com/lodging/103000000/102070000/102069600/102069537/04ba1948.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575',
-    alt: 'Château grounds',
+    src: pool,
+    alt: 'Pool',
   },
-  { src: CHATEAU_IMAGE, alt: 'Château exterior' },
+  { src: venue,
+    alt: 'Wedding venue' },
   {
-    src: 'https://cdn0.mariages.net/vendor/8141/3_2/960/jpg/zsqs-13-of-34_3_368141-173288909470894.jpeg',
-    alt: 'Pool and château',
-  },
-  {
-    src: 'https://media.vrbo.com/lodging/103000000/102070000/102069600/102069537/04ba1948.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575',
-    alt: 'Château grounds',
-  },
+    src: playground,
+    alt: 'Playground',
+  }
 ]
 
 export const PLACES = [
