@@ -30,3 +30,16 @@ const activeFloor = ref(0)
     </div>
   </div>
 </template>
+
+<style scoped>
+.plan{border:1px solid var(--line);background:#eee7dc;min-height:410px;display:grid;place-items:center;text-align:center;padding:30px}
+.plan-inner{max-width:560px}
+.plan-inner strong{font-family:var(--serif);font-size:2rem;font-weight:400}
+.plan-rule{width:90px;height:1px;background:var(--gold);margin:12px auto}
+.floorplan-viewer{padding:18px}
+.floorplan-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.floor-btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 18px;border-radius:999px;font:inherit;cursor:pointer;transition:.2s ease}
+.floor-btn:hover,.floor-btn.active{background:var(--ink);color:var(--paper)}
+.floorplan-image-wrap{overflow:hidden;border:1px solid var(--line);background:#f4f0e8}
+.floorplan-image{display:block;width:100%;height:auto;max-height:720px;object-fit:contain}
+</style>

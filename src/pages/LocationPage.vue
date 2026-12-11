@@ -67,3 +67,19 @@ const { t } = useI18n()
     </div>
   </section>
 </template>
+
+<style scoped>
+.location-image{width:100%;display:block;max-height:540px;object-fit:cover;border:1px solid var(--line)}
+.map-box{border:1px solid var(--line);background:#eee7dc;padding:32px;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.map-box h3{font-family:var(--serif);font-weight:400;font-size:2.15rem;margin:0 0 7px}
+.address{color:var(--muted)}
+.photo-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.photo{overflow:hidden;background:#eee7dc;min-height:240px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.photo:hover img{transform:scale(1.02)}
+.photo.big{grid-column:span 7;min-height:480px}
+.photo.medium{grid-column:span 5;min-height:234px}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+@media(max-width:950px){.room-grid{grid-template-columns:repeat(2,1fr)}.photo.big,.photo.medium{grid-column:span 12;min-height:300px}}
+@media(max-width:600px){.room-grid{grid-template-columns:1fr}}
+</style>

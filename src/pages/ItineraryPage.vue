@@ -39,3 +39,13 @@ const rows = computed(() => schedule[lang.value]?.rows ?? schedule.en.rows)
     </div>
   </section>
 </template>
+
+<style scoped>
+.table-wrap{overflow:auto;border:1px solid var(--line)}
+table{width:100%;min-width:900px;border-collapse:collapse}
+th,td{text-align:left;padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eee7dc;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#5f584f}
+td.time{width:120px;font-family:var(--serif);font-size:1.15rem;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.day-divider td{background:#ebe3d6;font-family:var(--serif);font-size:1.3rem}
+</style>

@@ -122,3 +122,12 @@ const practicalRight = [
     </div>
   </section>
 </template>
+
+<style scoped>
+.expect{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.expect-item{padding:11px 0;border-top:1px solid var(--line)}
+.info-row{display:grid;grid-template-columns:175px 1fr;gap:18px;padding:15px 0;border-top:1px solid var(--line)}
+.info-row:last-child{border-bottom:1px solid var(--line)}
+.info-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:950px){.expect{grid-template-columns:1fr}.info-row{grid-template-columns:1fr}}
+</style>

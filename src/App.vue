@@ -26,3 +26,9 @@ const { currentPage } = useNavigation()
     </div>
   </footer>
 </template>
+
+<style scoped>
+.footer{border-top:1px solid var(--line);padding:30px 22px 55px;color:var(--muted);font-size:.8rem}
+.footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:600px){.footer-inner{flex-direction:column}}
+</style>
