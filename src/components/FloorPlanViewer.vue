@@ -6,7 +6,7 @@ const activeFloor = ref(0)
 </script>
 
 <template>
-  <div class="plan floorplan-viewer">
+  <div>
     <div aria-label="Château floors" class="floorplan-controls" role="tablist">
       <button
         v-for="(plan, index) in floorPlans"
@@ -28,7 +28,11 @@ const activeFloor = ref(0)
         class="floorplan-image"
       />
     </div>
+
+    <floor-plan-test class="floorplan-svg" />
   </div>
+  
+  <!-- <img src='../assets/rooms/upstairs-bathroom.avif' class="floorplan-photo"/> -->
 </template>
 
 <style scoped>
@@ -42,4 +46,16 @@ const activeFloor = ref(0)
 .floor-btn:hover,.floor-btn.active{background:var(--ink);color:var(--paper)}
 .floorplan-image-wrap{overflow:hidden;border:1px solid var(--line);background:#f4f0e8}
 .floorplan-image{display:block;width:100%;height:auto;max-height:720px;object-fit:contain}
+
+.floorplan-photo{
+  height: 50px; 
+  width:auto; 
+  margin-left: 500px;
+  transition: transform 0.3s ease;
+}
+
+.floorplan-photo:hover {
+  transform: scale(3);
+}
+
 </style>

@@ -2,6 +2,7 @@
 import FloorPlanViewer from '../components/FloorPlanViewer.vue'
 import PhotoCarousel from '../components/PhotoCarousel.vue'
 import RoomCard from '../components/RoomCard.vue'
+import FloorPlanTest from '../components/FloorPlanTest.vue'
 import { useI18n } from '../composables/useI18n'
 import { rooms } from '../data/rooms'
 import { CHATEAU_IMAGE, GALLERY_IMAGES, MAPS_URL } from '../data/site'
@@ -49,6 +50,7 @@ const { t } = useI18n()
       <div class="divider"></div>
       <h3 class="section-subhead">{{ t('planTitle') }}</h3>
       <p class="section-lead">{{ t('planText') }}</p>
+      <FloorPlanTest class="floorplan-test"/>
       <FloorPlanViewer />
     </div>
   </section>
@@ -63,4 +65,14 @@ const { t } = useI18n()
 .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 @media(max-width:950px){.room-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.room-grid{grid-template-columns:1fr}}
+
+.floorplan-test {
+  width: 900px;
+  height: auto;
+}
+
+.floorplan-test :deep(.floorplan-image) {
+  border-radius: 10px;
+}
+
 </style>
