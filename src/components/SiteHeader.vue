@@ -42,6 +42,11 @@ onBeforeUnmount(() => {
 })
 
 watch(currentPage, () => nextTick(updateScrollHint))
+
+function changeLanguage (lang) {
+  document.body.classList = lang;
+  setLang(lang)
+}
 </script>
 
 <template>
@@ -63,8 +68,8 @@ watch(currentPage, () => nextTick(updateScrollHint))
       </nav>
       <div v-show="showScrollHint" aria-hidden="true" class="nav-scroll-hint">swipe →</div>
       <div class="lang-switch">
-        <button :class="{ active: lang === 'en' }" @click="setLang('en')">EN</button>
-        <button :class="{ active: lang === 'de' }" @click="setLang('de')">DE</button>
+        <button :class="{ active: lang === 'en' }" @click="changeLanguage('en')">EN</button>
+        <button :class="{ active: lang === 'de' }" @click="changeLanguage('de')">DE</button>
       </div>
     </div>
   </header>

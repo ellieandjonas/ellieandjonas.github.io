@@ -196,3 +196,13 @@ a {
   }
 }
 
+body {
+  cursor: url("assets/ellie face.png"), auto;
+}
+
+body.de {
+  cursor: url("assets/jonas face.png"), auto;
+}
+
+
+
