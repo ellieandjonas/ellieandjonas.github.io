@@ -5,8 +5,10 @@ import InfoPage from './pages/InfoPage.vue'
 import LocationPage from './pages/LocationPage.vue'
 import ItineraryPage from './pages/ItineraryPage.vue'
 import AreaGuidePage from './pages/AreaGuidePage.vue'
+import { useI18n } from './composables/useI18n'
 import { useNavigation } from './composables/useNavigation'
 
+const { t } = useI18n()
 const { currentPage } = useNavigation()
 </script>
 
@@ -21,7 +23,7 @@ const { currentPage } = useNavigation()
   </main>
   <footer class="footer">
     <div class="footer-inner">
-      <div>Jonas &amp; Ellie · 21–25 June 2027</div>
+      <div>{{ t('footerDate') }}</div>
       <div>Château de Veullerot · France</div>
     </div>
   </footer>
