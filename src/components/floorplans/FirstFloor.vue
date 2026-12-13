@@ -1,12 +1,12 @@
 <template>
 <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1801 748.67">
-  <rect x="20" y="16.34" width="228" height="240" style="fill: #a8bbcb; stroke-width: 0px;"/>
-  <rect x="286" y="16.34" width="220" height="240" style="fill: #e9a287; stroke-width: 0px;"/>
-  <rect x="1061" y="15.34" width="200" height="240" style="fill: #cad2c1; stroke-width: 0px;"/>
-  <rect x="1433" y="16.34" width="346" height="240" style="fill: #cad2c1; stroke-width: 0px;"/>
-  <rect x="20" y="392.34" width="228" height="336" style="fill: #e5b1bf; stroke-width: 0px;"/>
-  <rect x="285" y="392.34" width="277" height="336" style="fill: #e4cca8; stroke-width: 0px;"/>
-  <rect x="603" y="392.34" width="421" height="336" style="fill: #cd4c5f; stroke-width: 0px;"/>
+  <rect x="20" y="16.34" rx="10" ry="10" width="228" height="240" style="fill: #a8bbcb; stroke-width: 0px;"/>
+  <rect x="286" y="16.34" rx="10" ry="10" width="220" height="240" style="fill: #e9a287; stroke-width: 0px;"/>
+  <rect x="1061" y="15.34" rx="10" ry="10" width="200" height="240" style="fill: #cad2c1; stroke-width: 0px;"/>
+  <rect x="1433" y="16.34" rx="10" ry="10" width="346" height="240" style="fill: #cad2c1; stroke-width: 0px;"/>
+  <rect x="20" y="392.34" rx="10" ry="10" width="228" height="336" style="fill: #e5b1bf; stroke-width: 0px;"/>
+  <rect x="285" y="392.34" rx="10" ry="10" width="277" height="336" style="fill: #e4cca8; stroke-width: 0px;"/>
+  <rect x="603" y="392.34" rx="10" ry="10" width="421" height="336" style="fill: #cd4c5f; stroke-width: 0px;"/>
   <polygon points=".5 .5 1800.45 .5 1800.5 748.17 .5 748.17 .5 272.32 .5 .5" style="fill: none; stroke: #000; stroke-miterlimit: 10;"/>
   <polyline points=".5 272.32 526.56 271.77 671.31 271.62 671.31 .5" style="fill: none; stroke: #000; stroke-miterlimit: 10;"/>
   <line x1="523.87" y1=".5" x2="526.56" y2="271.77" style="fill: none; stroke: #000; stroke-miterlimit: 10;"/>

@@ -1,12 +1,12 @@
 <template>
 <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1801 747.86">
-  <rect x="248.38" y="15.89" width="285" height="247" style="fill: #e2dee1; stroke-width: 0px;"/>
-  <rect x="1173.38" y="388.89" width="222" height="344" style="fill: #e2d6cd; stroke-width: 0px;"/>
-  <rect x="918.38" y="14.89" width="222" height="247" style="fill: #b1c0c8; stroke-width: 0px;"/>
-  <rect x="1173.38" y="14.89" width="222" height="247" style="fill: #d9cfc6; stroke-width: 0px;"/>
-  <rect x="1431.38" y="13.89" width="225" height="247" style="fill: #cacdd0; stroke-width: 0px;"/>
-  <rect x="249.38" y="387.89" width="285" height="344" style="fill: #587293; stroke-width: 0px;"/>
-  <rect x="918.38" y="388.89" width="222" height="344" style="fill: #d6e1ed; stroke-width: 0px;"/>
+  <rect x="248.38" y="15.89" rx="10" ry="10" width="285" height="247" style="fill: #e2dee1; stroke-width: 0px;"/>
+  <rect x="1173.38" y="388.89" rx="10" ry="10" width="222" height="344" style="fill: #e2d6cd; stroke-width: 0px;"/>
+  <rect x="918.38" y="14.89" rx="10" ry="10" width="222" height="247" style="fill: #b1c0c8; stroke-width: 0px;"/>
+  <rect x="1173.38" y="14.89" rx="10" ry="10" width="222" height="247" style="fill: #d9cfc6; stroke-width: 0px;"/>
+  <rect x="1431.38" y="13.89" width="225" rx="10" ry="10" height="247" style="fill: #cacdd0; stroke-width: 0px;"/>
+  <rect x="249.38" y="387.89" width="285" rx="10" ry="10" height="344" style="fill: #587293; stroke-width: 0px;"/>
+  <rect x="918.38" y="388.89" width="222" rx="10" ry="10" height="344" style="fill: #d6e1ed; stroke-width: 0px;"/>
   <text transform="translate(289.12 123.33)" style="fill: #231f20; font-family: CormorantGaramond-Regular, &apos;Cormorant Garamond&apos;; font-variation-settings: &apos;wght&apos; 400;"><tspan style="font-size: 29px;"><tspan x="0" y="0">Chamb</tspan><tspan x="83.43" y="0" style="letter-spacing: -.01em;">r</tspan><tspan x="93.64" y="0" style="letter-spacing: 0em;">e L</tspan><tspan x="127.71" y="0" style="letter-spacing: -.01em;">av</tspan><tspan x="151.75" y="0">ande</tspan></tspan><tspan style="font-size: 25px;"><tspan x="10.48" y="30" style="letter-spacing: -.02em;">J</tspan><tspan x="17.98" y="30">ackson &amp; Mak</tspan><tspan x="157.1" y="30" style="letter-spacing: -.01em;">a</tspan><tspan x="167.3" y="30">yla</tspan></tspan></text>
   <rect x="1426.38" y="389.89" width="235" height="344" style="fill: #c2bdc4; stroke-width: 0px;"/>
   <polygon points=".5 747.36 .5 .5 231.49 .5 1800.5 .5 1800.5 747.36 .5 747.36" style="fill: none; stroke: #000; stroke-miterlimit: 10;"/>
