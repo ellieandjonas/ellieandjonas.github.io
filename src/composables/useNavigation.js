@@ -2,7 +2,7 @@ import { ref } from 'vue'
 
 export const pages = ['welcome', 'info', 'location', 'itinerary', 'things']
 
-const currentPage = ref('location')
+const currentPage = ref('welcome')
 
 export function useNavigation() {
   function navigate(page) {
