@@ -76,8 +76,8 @@ const { t } = useI18n()
   margin-bottom: 30px;
 }
 
-.floorplan-test :deep(.floorplan-image) {
-  border-radius: 10px;
-}
+/* .floorplan-test :deep(.floorplan-image) {
+  visibility: none;
+} */
 
 </style>

@@ -196,3 +196,10 @@ a {
   }
 }
 
+svg line,
+svg polyline,
+svg polygon,
+svg path {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
