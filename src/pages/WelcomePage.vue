@@ -13,7 +13,7 @@ const { navigate } = useNavigation()
       <div class="hero-inner">
         <div class="eyebrow">{{ t('eyebrow') }}</div>
         <h1>Jonas &amp;<br />Ellie</h1>
-        <div class="hero-date">21 — 25 June 2027 · Château de Veullerot</div>
+        <div class="hero-date">{{ t('heroDate') }}</div>
         <p class="hero-note">{{ t('heroNote') }}</p>
         <p class="hero-status">{{ t('statusNote') }}</p>
         <div class="cta-row">
