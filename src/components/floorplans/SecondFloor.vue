@@ -98,7 +98,7 @@
     width="137.079"
     height="1120"
     transform="translate(1693.38 14.89) scale(0.641964286)"
-    xlink:href="../../assets/floorplans/cropped-large/upstairs-bathroom.png"
+    xlink:href="../../assets/floorplans/cropped-small/upstairs-bathroom.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-bathroom)"
   />
@@ -108,7 +108,7 @@
     width="553.846"
     height="480"
     transform="translate(248.38 15.89) scale(0.514583333)"
-    xlink:href="../../assets/floorplans/cropped-large/lavande.png"
+    xlink:href="../../assets/floorplans/cropped-small/lavande.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-lavande)"
   />
@@ -118,7 +118,7 @@
     width="516.279"
     height="800"
     transform="translate(1173.38 388.89) scale(0.43)"
-    xlink:href="../../assets/floorplans/cropped-large/nenuphar.png"
+    xlink:href="../../assets/floorplans/cropped-small/nenuphar.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-nenuphar)"
   />
@@ -128,7 +128,7 @@
     width="431.417"
     height="480"
     transform="translate(918.38 14.89) scale(0.514583333)"
-    xlink:href="../../assets/floorplans/cropped-large/rose.png"
+    xlink:href="../../assets/floorplans/cropped-small/rose.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-rose)"
   />
@@ -138,7 +138,7 @@
     width="719.028"
     height="800"
     transform="translate(1173.38 14.89) scale(0.30875)"
-    xlink:href="../../assets/floorplans/cropped-large/jacinthe.png"
+    xlink:href="../../assets/floorplans/cropped-small/jacinthe.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-jacinthe)"
   />
@@ -148,7 +148,7 @@
     width="728.745"
     height="800"
     transform="translate(1431.38 13.89) scale(0.30875)"
-    xlink:href="../../assets/floorplans/cropped-large/tournesol.png"
+    xlink:href="../../assets/floorplans/cropped-small/tournesol.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-tournesol)"
   />
@@ -158,7 +158,7 @@
     width="397.674"
     height="480"
     transform="translate(249.38 387.89) scale(0.716666667)"
-    xlink:href="../../assets/floorplans/cropped-large/digitale.png"
+    xlink:href="../../assets/floorplans/cropped-small/digitale.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-digitale)"
   />
@@ -168,7 +168,7 @@
     width="309.767"
     height="480"
     transform="translate(918.38 388.89) scale(0.716666667)"
-    xlink:href="../../assets/floorplans/cropped-large/lilas.png"
+    xlink:href="../../assets/floorplans/cropped-small/lilas.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-lilas)"
   />
@@ -178,7 +178,7 @@
     width="546.512"
     height="800"
     transform="translate(1426.38 389.89) scale(0.43)"
-    xlink:href="../../assets/floorplans/cropped-large/marguerite.png"
+    xlink:href="../../assets/floorplans/cropped-small/marguerite.webp"
     class="floorplan-image"
     clip-path="url(#clip-second-marguerite)"
   />

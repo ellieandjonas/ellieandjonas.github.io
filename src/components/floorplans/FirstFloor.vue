@@ -81,7 +81,7 @@
     width="760"
     height="800"
     transform="translate(20 16.34) scale(0.3)"
-    xlink:href="../../assets/floorplans/cropped-large/robinier.png"
+    xlink:href="../../assets/floorplans/cropped-small/robinier.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-robinier)"
   />
@@ -91,7 +91,7 @@
     width="733.333"
     height="800"
     transform="translate(286 16.34) scale(0.3)"
-    xlink:href="../../assets/floorplans/cropped-large/cedre.png"
+    xlink:href="../../assets/floorplans/cropped-small/cedre.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-cedre)"
   />
@@ -101,7 +101,7 @@
     width="400"
     height="480"
     transform="translate(1061 15.34) scale(0.5)"
-    xlink:href="../../assets/floorplans/cropped-large/orme.png"
+    xlink:href="../../assets/floorplans/cropped-small/orme.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-orme)"
   />
@@ -111,7 +111,7 @@
     width="692"
     height="480"
     transform="translate(1433 16.34) scale(0.5)"
-    xlink:href="../../assets/floorplans/cropped-large/sequoia.png"
+    xlink:href="../../assets/floorplans/cropped-small/sequoia.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-sequoia)"
   />
@@ -121,7 +121,7 @@
     width="325.714"
     height="480"
     transform="translate(20 392.34) scale(0.7)"
-    xlink:href="../../assets/floorplans/cropped-large/frene.png"
+    xlink:href="../../assets/floorplans/cropped-small/frene.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-frene)"
   />
@@ -131,7 +131,7 @@
     width="659.524"
     height="800"
     transform="translate(285 392.34) scale(0.42)"
-    xlink:href="../../assets/floorplans/cropped-large/erable.png"
+    xlink:href="../../assets/floorplans/cropped-small/erable.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-erable)"
   />
@@ -141,7 +141,7 @@
     width="601.429"
     height="480"
     transform="translate(603 392.34) scale(0.7)"
-    xlink:href="../../assets/floorplans/cropped-large/tilleul.png"
+    xlink:href="../../assets/floorplans/cropped-small/tilleul.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-tilleul)"
   />
@@ -151,7 +151,7 @@
     width="2388.395"
     height="1707"
     transform="translate(688 12.34) scale(0.142355009)"
-    xlink:href="../../assets/floorplans/cropped-large/grand-staircase-2.png"
+    xlink:href="../../assets/floorplans/cropped-small/grand-staircase-2.webp"
     class="floorplan-image"
     clip-path="url(#clip-first-grand-staircase-2)"
   />
