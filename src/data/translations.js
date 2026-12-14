@@ -146,7 +146,28 @@ export const translations = {
     "floor2RoomDigitale": "Chambre Digitale",
     "floor2RoomDigitaleGuests": "Michael & Kerstin",
     "floor2RoomNenuphar": "Chambre Nénuphar",
-    "floor2RoomNenupharGuests": "Alex"
+    "floor2RoomNenupharGuests": "Alex",
+    // Floor plan labels
+    "floor1Label": "Floor 1",
+    "floor2Label": "Floor 2",
+    "floor3Label": "Floor 3",
+    // Location page
+    "locationKicker": "Château de Veullerot",
+    "locationAddress": "21430 Liernais, France",
+    "locationAddressDetail": "Hameau de Veullerot · Château de Veullerot",
+    "mapKicker": "Location",
+    "footerLocation": "Château de Veullerot · France",
+    // Info page
+    "rsvpHeading": "RSVP",
+    "venueName": "Château de Veullerot",
+    "wifiText": "Available throughout the château",
+    // Area guide
+    "dijonMaps": "Dijon on Google Maps",
+    // Navigation
+    "navScrollHint": "swipe →",
+    // Language switch
+    "langEn": "EN",
+    "langDe": "DE"
   },
   "de": {
     "brandSub": "Unsere Hochzeit",
@@ -216,9 +237,9 @@ export const translations = {
     "locationTitle": "Unser Zuhause für die Woche",
     "locationText": "Im Château de Veullerot in Liernais verbringen wir die Woche gemeinsam — wohnen, essen, feiern und entspannen",
     "galleryKicker": "Das Château",
-    "galleryTitle": "Park, Pool und Zimmer",
+    "galleryTitle": "Das Gelände",
     "roomsKicker": "Schlafplätze",
-    "roomsTitle": "15 Zimmer",
+    "roomsTitle": "Die Zimmer",
     "roomsText": "Zimmerbelegung und Namen findet ihr unten",
     "roomCaption": "Hier schlafen",
     "planKicker": "Grundriss",
@@ -250,6 +271,10 @@ export const translations = {
     "guideLunchText": "Mittagsoption · ca. 6 Minuten mit dem Auto",
     "guideParisText": "Flughafen Paris-Charles-de-Gaulle · ca. 3,5 Stunden mit dem Auto",
     "guideLyonText": "Flughafen Lyon-Saint-Exupéry · ca. 2,5 Stunden mit dem Auto",
+    // Floor plan & grounds
+    "groundsText": "Das Château hat einen Pool, zwei Seen, einen Spielplatz und einen Veranstaltungsort für die Hochzeitszeremonie",
+    "planText": "Das Château hat einen großen Wohnraum im Erdgeschoss und Schlafzimmer im ersten und zweiten Stock",
+    "floorplanHint": "Über einen Raum schweben/tippen, um ein Foto zu sehen",
     // First floor rooms
     "floor1RoomCedre": "Zimmer Cèdre",
     "floor1RoomCedreGuests": "Christa & Gottfried",
@@ -292,6 +317,27 @@ export const translations = {
     "floor2RoomDigitale": "Zimmer Digitale",
     "floor2RoomDigitaleGuests": "Michael & Kerstin",
     "floor2RoomNenuphar": "Zimmer Nénuphar",
-    "floor2RoomNenupharGuests": "Alex"
+    "floor2RoomNenupharGuests": "Alex",
+    // Floor plan labels
+    "floor1Label": "Etage 1",
+    "floor2Label": "Etage 2",
+    "floor3Label": "Etage 3",
+    // Location page
+    "locationKicker": "Château de Veullerot",
+    "locationAddress": "21430 Liernais, Frankreich",
+    "locationAddressDetail": "Hameau de Veullerot · Château de Veullerot",
+    "mapKicker": "Ort",
+    "footerLocation": "Château de Veullerot · Frankreich",
+    // Info page
+    "rsvpHeading": "RSVP",
+    "venueName": "Château de Veullerot",
+    "wifiText": "Im gesamten Château verfügbar",
+    // Area guide
+    "dijonMaps": "Dijon bei Google Maps",
+    // Navigation
+    "navScrollHint": "wischen →",
+    // Language switch
+    "langEn": "EN",
+    "langDe": "DE"
   }
 }

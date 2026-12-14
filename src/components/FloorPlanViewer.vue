@@ -24,7 +24,7 @@ const activeFloor = ref(0)
         type="button"
         @click="activeFloor = index"
       >
-        {{ plan.label }}
+        {{ t(plan.labelKey) }}
       </button>
       <p class="floorplan-hint">{{ t('floorplanHint') }}</p>
     </div>

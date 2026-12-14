@@ -29,7 +29,7 @@ const practicalLeft = [
   { label: 'parkingLabel', text: 'parkingText' },
   { label: 'checkinLabel', text: 'checkinText' },
   { label: 'linenLabel', text: 'linenText' },
-  { label: 'wifiLabel', literal: 'xxx' },
+  { label: 'wifiLabel', text: 'wifiText' },
   { label: 'storageLabel', text: 'storageText' },
 ]
 
@@ -64,7 +64,7 @@ const practicalRight = [
       <div class="rule-title"><span>{{ t('beforeTitle') }}</span></div>
       <div class="grid-3">
         <div class="card">
-          <h3>RSVP</h3>
+          <h3>{{ t('rsvpHeading') }}</h3>
           <p>{{ t('rsvpText') }}</p>
         </div>
         <div class="card">
@@ -106,8 +106,8 @@ const practicalRight = [
       <div class="rule-title"><span>{{ t('travelTitle') }}</span></div>
       <div class="grid-2">
         <div class="card">
-          <h3>Château de Veullerot</h3>
-          <p>21430 Liernais, France</p>
+          <h3>{{ t('venueName') }}</h3>
+          <p>{{ t('locationAddress') }}</p>
           <div style="margin-top: 12px">
             <a class="button primary" :href="MAPS_URL" rel="noopener" target="_blank">
               {{ t('openMaps') }}

@@ -13,7 +13,7 @@ const { t } = useI18n()
   <section class="page active" id="location">
     <div class="section">
       <div class="section-head">
-        <div class="kicker">Château de Veullerot</div>
+        <div class="kicker">{{ t('locationKicker') }}</div>
         <h2>{{ t('locationTitle') }}</h2>
         <p>{{ t('locationText') }}</p>
       </div>
@@ -23,9 +23,9 @@ const { t } = useI18n()
           <img alt="Château de Veullerot" class="location-image" :src="CHATEAU_IMAGE" />
         </div>
         <div class="map-box">
-          <div class="kicker">Location</div>
-          <h3>21430 Liernais, France</h3>
-          <p class="address">Hameau de Veullerot · Château de Veullerot</p>
+          <div class="kicker">{{ t('mapKicker') }}</div>
+          <h3>{{ t('locationAddress') }}</h3>
+          <p class="address">{{ t('locationAddressDetail') }}</p>
           <div class="cta-row" style="justify-content: flex-start">
             <a class="button primary" :href="MAPS_URL" rel="noopener" target="_blank">
               {{ t('openMaps') }}

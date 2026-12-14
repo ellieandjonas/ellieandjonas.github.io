@@ -20,7 +20,7 @@ const { t } = useI18n()
         <p>{{ t('dijonCardText') }}</p>
         <div class="cta-row" style="justify-content: flex-start">
           <a class="button primary" :href="DIJON_MAPS_URL" rel="noopener" target="_blank">
-            Dijon on Google Maps
+            {{ t('dijonMaps') }}
           </a>
         </div>
       </div>

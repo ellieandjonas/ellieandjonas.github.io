@@ -24,7 +24,7 @@ const { currentPage } = useNavigation()
   <footer class="footer">
     <div class="footer-inner">
       <div>{{ t('footerDate') }}</div>
-      <div>Château de Veullerot · France</div>
+      <div>{{ t('footerLocation') }}</div>
     </div>
   </footer>
 </template>

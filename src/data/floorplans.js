@@ -4,17 +4,17 @@ import floor3 from '../assets/floorplans/floor-3.jpg'
 
 export const floorPlans = [
   {
-    label: 'Floor 1',
+    labelKey: 'floor1Label',
     alt: 'Château floor plan — Floor 1',
     image: floor1,
   },
   {
-    label: 'Floor 2',
+    labelKey: 'floor2Label',
     alt: 'Château floor plan — Floor 2',
     image: floor2,
   },
   {
-    label: 'Floor 3',
+    labelKey: 'floor3Label',
     alt: 'Château floor plan — Floor 3',
     image: floor3,
   },

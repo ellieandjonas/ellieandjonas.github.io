@@ -66,10 +66,10 @@ function changeLanguage (lang) {
           {{ t(item.labelKey) }}
         </button>
       </nav>
-      <div v-show="showScrollHint" aria-hidden="true" class="nav-scroll-hint">swipe →</div>
+      <div v-show="showScrollHint" aria-hidden="true" class="nav-scroll-hint">{{ t('navScrollHint') }}</div>
       <div class="lang-switch">
-        <button :class="{ active: lang === 'en' }" @click="changeLanguage('en')">EN</button>
-        <button :class="{ active: lang === 'de' }" @click="changeLanguage('de')">DE</button>
+        <button :class="{ active: lang === 'en' }" @click="changeLanguage('en')">{{ t('langEn') }}</button>
+        <button :class="{ active: lang === 'de' }" @click="changeLanguage('de')">{{ t('langDe') }}</button>
       </div>
     </div>
   </header>
