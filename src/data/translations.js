@@ -77,6 +77,7 @@ export const translations = {
     "planTitle": "The floor plan",
     "planLabel": "Château floor plan",
     "planText": "The château has a large living space on the ground floor and bedrooms on the second and third floors",
+    "floorplanHint": "Hover over/tap on any room to see a photo",
     "itinKicker": "21 — 25 June 2027",
     "itinTitle": "The itinerary",
     "thDate": "Date",
