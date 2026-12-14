@@ -2,9 +2,6 @@
 import FloorPlanViewer from '../components/FloorPlanViewer.vue'
 import PhotoCarousel from '../components/PhotoCarousel.vue'
 import RoomCard from '../components/RoomCard.vue'
-import GroundFloor from '../components/floorplans/GroundFloor.vue'
-import FirstFloor from '../components/floorplans/FirstFloor.vue'
-import SecondFloor from '../components/floorplans/SecondFloor.vue'
 import { useI18n } from '../composables/useI18n'
 import { rooms } from '../data/rooms'
 import { CHATEAU_IMAGE, GALLERY_IMAGES, MAPS_URL } from '../data/site'
@@ -52,9 +49,9 @@ const { t } = useI18n()
       <div class="divider"></div>
       <h3 class="section-subhead">{{ t('planTitle') }}</h3>
       <p class="section-lead">{{ t('planText') }}</p>
-      <GroundFloor class="floorplan-test"/>
+      <!-- <GroundFloor class="floorplan-test"/>
       <FirstFloor class="floorplan-test" />
-      <SecondFloor class="floorplan-test" />
+      <SecondFloor class="floorplan-test" /> -->
       <FloorPlanViewer />
     </div>
   </section>
@@ -70,14 +67,5 @@ const { t } = useI18n()
 @media(max-width:950px){.room-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.room-grid{grid-template-columns:1fr}}
 
-.floorplan-test {
-  width: 900px;
-  height: auto;
-  margin-bottom: 30px;
-}
-
-/* .floorplan-test :deep(.floorplan-image) {
-  visibility: none;
-} */
 
 </style>
