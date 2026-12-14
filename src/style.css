@@ -197,11 +197,11 @@ a {
 }
 
 body {
-  cursor: url("assets/jonas face.png"), auto;
+  cursor: url("assets/ellie face.png"), auto;
 }
 
-body.en {
-  cursor: url("assets/ellie face.png"), auto;
+html[lang="de"] body {
+  cursor: url("assets/jonas face.png"), auto;
 }
 
 
